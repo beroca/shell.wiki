@@ -2,7 +2,7 @@ https://stackoverflow.com/questions/30571319/spring-boot-logging-pattern
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<configuration scan="true" packagingData="true">
+<configuration scan="true">
     <!-- use Spring default values -->
     <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
 
