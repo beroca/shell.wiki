@@ -14,5 +14,9 @@ mvn help:help -Ddetail=true
 ```
 
 ```sh
+mvn validate -Dmaven.plugin.validation=verbose
+```
+
+```sh
 mvn versions:display-plugin-updates --non-recursive
 ```
