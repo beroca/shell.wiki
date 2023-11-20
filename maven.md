@@ -25,3 +25,6 @@ mvn validate -Dmaven.plugin.validation=verbose
 ```sh
 mvn versions:display-plugin-updates --non-recursive
 ```
+
+https://svn.apache.org/viewvc/maven/maven-3/trunk/pom.xml?view=markup
+https://svn.apache.org/viewvc/maven/plugins/trunk/pom.xml?view=markup
