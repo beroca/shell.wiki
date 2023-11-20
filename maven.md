@@ -3,6 +3,11 @@ mvn dependency:purge-local-repository
 ```
 
 ```sh
+mvn enforcer:help -Ddetail
+mvn enforcer:help -Ddetail -Dgoal=enforce
+```
+
+```sh
 mvn help:describe -Dcmd=install
 mvn help:describe -Dcmd=help:describe
 mvn help:describe -Dplugin=org.apache.maven.plugins:maven-help-plugin
