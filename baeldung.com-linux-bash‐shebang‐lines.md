@@ -98,8 +98,9 @@ This way, we don’t need to search for it in a specific location in the system,
 
 We can also specify a version of the interpreter to be used.  
 Here’s an example format for specifying the Bash interpreter version:
-
+```
 #!/usr/bin/env bashX.x
+```
 The #!/usr/bin/env bash shebang offers more portability because we don’t have to write the absolute path to an interpreter.
 
 However, it doesn’t support multiple parameters.  
