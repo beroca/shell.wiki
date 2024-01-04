@@ -35,21 +35,25 @@ We’ll use this file throughout this tutorial for testing the behavior of #!/us
 It defines an absolute path /usr/bin/bash to the Bash shell. This is usually the default location of the Bash shell in almost all Unix-based operating systems.
 
 To find out where Bash is located in our system, we can use the which command:
-
+```
 $ which bash
 /usr/bin/bash
+```
 Since the sample.sh we created already includes this shebang line, let’s run it:
-
+```
 $ ./sample.sh
 Baeldung is Awesome!
+```
 We can also use the #!/usr/bin/bash shebang line to pass extra parameters to the shell interpreter:
-
+```
 #!/usr/bin/bash -r
+```
 This shebang line is used to execute commands with the Bash interpreter. The -r option enables restricted shell mode.
 
 The #!/usr/bin/bash shebang is recommended when we want to accurately point to an interpreter’s absolute path. It also has relatively high security, and we can pass additional parameters.
 
-On the downside, it has poor portability because different systems can have interpreters installed in different locations. It can also be hard to remember the absolute path of all interpreters, especially in systems that have several interpreters installed, including python, zsh, csh, ksh, sh, and tcsh.
+On the downside, it has poor portability because different systems can have interpreters installed in different locations.  
+It can also be hard to remember the absolute path of all interpreters, especially in systems that have several interpreters installed, including python, zsh, csh, ksh, sh, and tcsh.
 
 ## 4. Using #!/usr/bin/env bash
 As we mentioned earlier,#!/usr/bin/env bash is also a shebang line used in script files to execute commands with the Bash shell.
@@ -59,31 +63,36 @@ It uses the env command to display the environment variables present in the syst
 The env command works by instructing the system to look for the specified interpreter through the $PATH variable and use the first occurrence found. It’s located in the “/usr/bin/env” directory in Unix-based systems.
 
 We can verify its location on our system using the which command:
-
+```
 $ which env
 /usr/bin/env
+```
 Let’s use env to display all current environment variables defined by the shell:
-
+```
 $ env
 SHELL=/bin/bash
 SESSION_MANAGER=local/user-PC:@/tmp/.ICE-unix/2839,unix/user-HP-Pavilion-g6-Notebook-PC:/tmp/.ICE-unix/2839
 QT_ACCESSIBILITY=1
 COLORTERM=truecolor
 ...truncated
+```
 Next, let’s use grep to display $PATH from the env command:
-
+```
 $ env | grep PATH
 WINDOWPATH=2
 PATH=/home/username/.rbenv/shims:/home/username/.rbenv/bin:/home/username/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+```
 From the output above, we can see that $PATH contains symlinks to /bin and other directories, separated by colons.
 
 To test this shebang line, let’s first modify the first line of the sample.sh file:
-
+```
 #!/usr/bin/env bash
+```
 Then, we can execute the script file:
-
+```
 $ ./sample.sh
 Baeldung is Awesome!
+```
 Running script files through /usr/bin/env has the advantage of automatically searching for the default version of the interpreter in the current environment.  
 This way, we don’t need to search for it in a specific location in the system, as the paths may be different in other systems.
 
