@@ -1,4 +1,4 @@
-
+```shell
 cf ssh-enabled ${CF_USER_APP_NAME}
 
 cf enable-ssh ${CF_USER_APP_NAME}
@@ -13,4 +13,4 @@ JBP_CONFIG_DEBUG: {enabled: true}
 cf restage ${CF_USER_APP_NAME}
 
 cf ssh ${CF_USER_APP_NAME} -N -T -L 8000:localhost:8000
-
+```
