@@ -5,7 +5,7 @@ cf enable-ssh ${CF_USER_APP_NAME}; \
 cf set-env ${CF_USER_APP_NAME} JBP_CONFIG_DEBUG '{enabled: true}'; \
 cf env ${CF_USER_APP_NAME} | grep "JAVA_TOOL_OPTIONS\|JBP_CONFIG_DEBUG"
 ```
-console output expected:   
+console output example:   
 ```
 JAVA_TOOL_OPTIONS: -Xms1g -Xmx2g -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8000
 JBP_CONFIG_DEBUG: {enabled: true}
