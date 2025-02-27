@@ -15,5 +15,9 @@ cf restage ${CF_USER_APP_NAME}
 ```
 
 ```shell
-cf ssh ${CF_USER_APP_NAME} -N -T -L 8000:localhost:8000
+cf ssh -N -T -L 8000:localhost:8000 ${CF_USER_APP_NAME}
+```
+or
+```shell
+cf ssh --skip-remote-execution --disable-pseudo-tty -L 8000:localhost:8000 ${CF_USER_APP_NAME}
 ```
